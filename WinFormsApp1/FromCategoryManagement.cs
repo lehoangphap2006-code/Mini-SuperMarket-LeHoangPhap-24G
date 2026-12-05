@@ -10,11 +10,6 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FromCategoryManagement : Form
     {
-        private static readonly HttpClient _client = new HttpClient
-        {
-            BaseAddress = new Uri("https://localhost:7251/api/")
-        };
-
         public FromCategoryManagement()
         {
             InitializeComponent();
@@ -32,7 +27,8 @@ namespace MiniSupermarket.WinForms
         {
             try
             {
-                dgvCategories.DataSource = await _client
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                dgvCategories.DataSource = await client
                     .GetFromJsonAsync<List<CategoryDto>>("categories");
             }
             catch (Exception ex)
@@ -80,7 +76,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                using var response = await _client
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                using var response = await client
                     .PostAsJsonAsync("categories", category);
 
                 response.EnsureSuccessStatusCode();
@@ -120,7 +117,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                using var response = await _client
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                using var response = await client
                     .PutAsJsonAsync($"categories/{id}", category);
 
                 response.EnsureSuccessStatusCode();
@@ -155,7 +153,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                using var response = await _client
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                using var response = await client
                     .DeleteAsync($"categories/{id}");
 
                 response.EnsureSuccessStatusCode();
@@ -184,7 +183,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                dgvCategories.DataSource = await _client
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                dgvCategories.DataSource = await client
                     .GetFromJsonAsync<List<CategoryDto>>(
                         $"categories/search?keyword={Uri.EscapeDataString(keyword)}");
             }

@@ -208,11 +208,11 @@ Frontend sử dụng Windows Forms và HttpClient
 
 
 
-\- HTTPS: https://localhost:7251
+\- HTTPS: https://localhost:7123
 
 \- HTTP: http://localhost:5025
 
-\- Swagger: https://localhost:7251/swagger
+\- Swagger: https://localhost:7123/swagger
 
 
 
@@ -228,7 +228,21 @@ trở về trạng thái ban đầu.
 
 
 
-\## 10. Tác giả
+## 10. Bảo mật Buổi 2
+
+- `AuthController` cấp JWT tại `POST /api/auth/login` cho tài khoản `admin` hoặc `cashier`, mật khẩu mẫu `123456`.
+- API nhóm hàng yêu cầu JWT hợp lệ; `admin-dashboard` chỉ dành cho Admin và `staff-pos` dành cho Admin/Cashier.
+- API khách hàng cho phép Admin và Cashier xem, tìm kiếm, thêm và sửa; chỉ Admin được xóa.
+- Model khách hàng kiểm tra tên, số điện thoại, địa chỉ và điểm tích lũy bằng Data Annotations.
+- WinForms đăng nhập qua `FormLogin`, lưu token trong `SessionManager` và dùng `ApiClientService` để gửi Bearer Token.
+- Dùng nút **Authorize** trên Swagger UI để thử token; API HTTPS chạy tại `https://localhost:7123`.
+
+## 11. Tài khoản kiểm thử
+
+- Admin: `admin` / `123456`
+- Cashier: `cashier` / `123456`
+
+\## 12. Tác giả
 
 
 

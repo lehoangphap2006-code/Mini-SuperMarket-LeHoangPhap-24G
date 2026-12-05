@@ -7,7 +7,7 @@ namespace MiniSupermarket.WinForms
     {
         private static readonly HttpClient _client = new HttpClient
         {
-            BaseAddress = new Uri("https://localhost:7251/api/")
+            BaseAddress = new Uri("https://localhost:7123/api/")
         };
         private object txtId;
 

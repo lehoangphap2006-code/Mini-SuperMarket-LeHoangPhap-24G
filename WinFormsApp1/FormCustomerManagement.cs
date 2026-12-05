@@ -10,12 +10,6 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FormCustomerManagement : Form
     {
-        // Kết nối Backend API
-        private static readonly HttpClient _client = new HttpClient
-        {
-            BaseAddress = new Uri("https://localhost:7251/api/")
-        };
-
         public FormCustomerManagement()
         {
             InitializeComponent();
@@ -40,6 +34,18 @@ namespace MiniSupermarket.WinForms
         private async void FormCustomerManagement_Load(
             object? sender, EventArgs e)
         {
+            bool isAdmin =
+                SessionManager.CurrentRole == "Admin";
+
+            btnDelete.Enabled = isAdmin;
+
+            btnDelete.Text = isAdmin
+                ? "Xóa"
+                : "Không có quyền";
+
+            this.Text = "Quản lý khách hàng - Quyền: "
+                + SessionManager.CurrentRole;
+
             await LoadDataAsync();
         }
 
@@ -48,7 +54,8 @@ namespace MiniSupermarket.WinForms
         {
             try
             {
-                var customers = await _client
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                var customers = await client
                     .GetFromJsonAsync<List<CustomerDto>>(
                         "customers");
 
@@ -174,7 +181,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                using var response = await _client
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                using var response = await client
                     .PostAsJsonAsync("customers", customer);
 
                 // Kiểm tra trùng số điện thoại
@@ -223,7 +231,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                using var response = await _client
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                using var response = await client
                     .PutAsJsonAsync(
                         $"customers/{id}", customer);
 
@@ -274,7 +283,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                using var response = await _client
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                using var response = await client
                     .DeleteAsync($"customers/{id}");
 
                 response.EnsureSuccessStatusCode();
@@ -306,7 +316,8 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                var customers = await _client
+                using var client = ApiClientService.CreateAuthenticatedClient();
+                var customers = await client
                     .GetFromJsonAsync<List<CustomerDto>>(
                         $"customers/search?keyword={Uri.EscapeDataString(keyword)}");
 
