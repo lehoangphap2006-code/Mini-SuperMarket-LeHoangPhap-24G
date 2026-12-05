@@ -162,9 +162,9 @@ Các nội dung kiểm thử:
 
 ## 👨‍💻 9. Tác giả
 
-- **Họ tên sinh viên:** [Điền họ tên]
-- **Mã sinh viên:** [Điền MSSV nếu được yêu cầu]
-- **Lớp học phần:** [Điền tên lớp]
+- **Họ tên sinh viên:** lê hoàng pháp 
+- **Mã sinh viên:** 2124110229
+- **Lớp học phần:** CCQ2411G
 - **Môn học:** Lập trình Ứng dụng .NET Core
 - **Bài thực hành:** Buổi 1
 
