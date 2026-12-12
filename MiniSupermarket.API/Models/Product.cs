@@ -12,7 +12,7 @@ namespace MiniSupermarket.API.Models
 
         [Required(ErrorMessage = "Mã vạch sản phẩm không được trống!")]
         [StringLength(50)]
-        public string ProductCode { get; set; } = string.Empty;
+        public string Barcode { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Tên sản phẩm không được trống!")]
         [StringLength(150)]

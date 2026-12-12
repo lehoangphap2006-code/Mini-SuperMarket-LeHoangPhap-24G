@@ -1,9 +1,9 @@
-
 using System;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -95,6 +95,62 @@ namespace MiniSupermarket.WinForms
             }
 
             return client;
+        }
+
+        // Đọc thông báo lỗi chi tiết từ phản hồi API (nếu có)
+        public static async Task<string> ExtractErrorMessageAsync(
+            HttpResponseMessage response,
+            string fallbackMessage)
+        {
+            try
+            {
+                string body = await response.Content.ReadAsStringAsync();
+                if (string.IsNullOrWhiteSpace(body))
+                    return fallbackMessage;
+
+                using var doc = JsonDocument.Parse(body);
+                var root = doc.RootElement;
+
+                if (root.TryGetProperty("message", out var msgProp)
+                    && msgProp.ValueKind == JsonValueKind.String)
+                {
+                    return msgProp.GetString() ?? fallbackMessage;
+                }
+
+                if (root.TryGetProperty("errors", out var errorsProp)
+                    && errorsProp.ValueKind == JsonValueKind.Object)
+                {
+                    var messages = new StringBuilder();
+                    foreach (var field in errorsProp.EnumerateObject())
+                    {
+                        if (field.Value.ValueKind == JsonValueKind.Array)
+                        {
+                            foreach (var err in field.Value.EnumerateArray())
+                            {
+                                string? text = err.GetString();
+                                if (!string.IsNullOrWhiteSpace(text))
+                                    messages.AppendLine(text);
+                            }
+                        }
+                    }
+
+                    string result = messages.ToString().Trim();
+                    if (!string.IsNullOrWhiteSpace(result))
+                        return result;
+                }
+
+                if (root.TryGetProperty("title", out var titleProp)
+                    && titleProp.ValueKind == JsonValueKind.String)
+                {
+                    return titleProp.GetString() ?? fallbackMessage;
+                }
+            }
+            catch
+            {
+                // Giữ nguyên thông báo mặc định nếu response không phải JSON hợp lệ
+            }
+
+            return fallbackMessage;
         }
 
         // Lấy dữ liệu bằng Token

@@ -66,8 +66,13 @@ namespace MiniSupermarket.WinForms
                 mainForm.ShowDialog();
 
                 SessionManager.ClearSession();
+                txtPass.Clear();
 
-                this.Close();
+                if (!IsDisposed)
+                {
+                    Show();
+                    Activate();
+                }
             }
             catch (Exception ex)
             {

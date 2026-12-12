@@ -30,6 +30,22 @@ namespace MiniSupermarket.WinForms
             Application.Exit();
         }
 
+        private void btnLogout_Click(
+            object? sender, EventArgs e)
+        {
+            var result = MessageBox.Show(
+                "Bạn có chắc chắn muốn đăng xuất?",
+                "Xác nhận đăng xuất",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            SessionManager.ClearSession();
+            Close();
+        }
+
         private void label1_Click(object sender, EventArgs e)
         {
 

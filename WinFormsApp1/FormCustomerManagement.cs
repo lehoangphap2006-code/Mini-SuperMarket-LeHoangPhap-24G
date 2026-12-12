@@ -1,8 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Json;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -19,13 +20,13 @@ namespace MiniSupermarket.WinForms
         {
             InitializeComponent();
 
-            // Khởi tạo hạng thành viên nếu chưa có
+            // Khởi tạo hạng thành viên theo chuẩn CSDL (Chuẩn, Bạc, Vàng, Kim cương)
             if (cboMembershipRank.Items.Count == 0)
             {
                 cboMembershipRank.Items.AddRange(
                     new string[]
                     {
-                        "Thường",
+                        "Chuẩn",
                         "Bạc",
                         "Vàng",
                         "Kim cương"
@@ -36,7 +37,6 @@ namespace MiniSupermarket.WinForms
         }
 
         // 1. Tự động tải dữ liệu khi mở Form
-
         private async void FormCustomerManagement_Load(
             object? sender, EventArgs e)
         {
@@ -49,7 +49,7 @@ namespace MiniSupermarket.WinForms
             btnAdd.Enabled = isAuthorized;
             btnSearch.Enabled = isAuthorized;
 
-            // Cashier vẫn bấm được nút cập nhật
+            // Cashier vẫn bấm được nút cập nhật (Backend kiểm soát quyền Admin)
             btnUpdate.Enabled = isAuthorized;
 
             // Chỉ Admin được bấm nút xóa
@@ -75,7 +75,7 @@ namespace MiniSupermarket.WinForms
         {
             try
             {
-                using var client = ApiClientService.CreateAuthenticatedClient();
+                using var client = GetAuthenticatedClient();
                 var customers = await client
                     .GetFromJsonAsync<List<CustomerDto>>(
                         "customers");
@@ -85,7 +85,10 @@ namespace MiniSupermarket.WinForms
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Lỗi kết nối: " + ex.Message);
+                    "Lỗi kết nối: " + ex.Message,
+                    "Lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
@@ -119,16 +122,22 @@ namespace MiniSupermarket.WinForms
                 txtRewardPoints.Text =
                     customer.RewardPoints.ToString();
 
-                cboMembershipRank.SelectedItem =
-                    customer.MembershipRank;
+                string rank = customer.MembershipRank?.Trim() ?? "Chuẩn";
+                if (string.Equals(rank, "Thường", StringComparison.OrdinalIgnoreCase))
+                {
+                    rank = "Chuẩn";
+                }
+
+                int rankIndex = cboMembershipRank.Items.IndexOf(rank);
+                cboMembershipRank.SelectedIndex = rankIndex >= 0 ? rankIndex : 0;
             }
         }
 
         // 5. Kiểm tra dữ liệu nhập
         private bool ValidateInputs()
         {
-            if (string.IsNullOrWhiteSpace(
-                txtCustomerName.Text))
+            string customerName = txtCustomerName.Text.Trim();
+            if (string.IsNullOrWhiteSpace(customerName))
             {
                 MessageBox.Show(
                     "Vui lòng nhập tên khách hàng!");
@@ -136,8 +145,16 @@ namespace MiniSupermarket.WinForms
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(
-                txtPhoneNumber.Text))
+            if (customerName.Length < 2 || customerName.Length > 100)
+            {
+                MessageBox.Show(
+                    "Tên khách hàng phải từ 2 đến 100 ký tự!");
+                txtCustomerName.Focus();
+                return false;
+            }
+
+            string phone = txtPhoneNumber.Text.Trim();
+            if (string.IsNullOrWhiteSpace(phone))
             {
                 MessageBox.Show(
                     "Vui lòng nhập số điện thoại!");
@@ -145,12 +162,29 @@ namespace MiniSupermarket.WinForms
                 return false;
             }
 
-            if (!int.TryParse(
-                txtRewardPoints.Text, out int points)
-                || points < 0)
+            if (!Regex.IsMatch(phone, @"^0\d{9}$"))
             {
                 MessageBox.Show(
-                    "Điểm tích lũy phải là số nguyên không âm!");
+                    "Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0!");
+                txtPhoneNumber.Focus();
+                return false;
+            }
+
+            if (txtAddress.Text.Trim().Length > 200)
+            {
+                MessageBox.Show(
+                    "Địa chỉ không được vượt quá 200 ký tự!");
+                txtAddress.Focus();
+                return false;
+            }
+
+            if (!int.TryParse(
+                txtRewardPoints.Text, out int points)
+                || points < 0
+                || points > 1000000)
+            {
+                MessageBox.Show(
+                    "Điểm tích lũy phải là số nguyên từ 0 đến 1.000.000!");
 
                 txtRewardPoints.Focus();
                 return false;
@@ -202,7 +236,7 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                using var client = ApiClientService.CreateAuthenticatedClient();
+                using var client = GetAuthenticatedClient();
                 using var response = await client
                     .PostAsJsonAsync("customers", customer);
 
@@ -210,7 +244,8 @@ namespace MiniSupermarket.WinForms
                 if (response.StatusCode == HttpStatusCode.Conflict)
                 {
                     MessageBox.Show(
-                        "Số điện thoại đã tồn tại!",
+                        await ApiClientService.ExtractErrorMessageAsync(
+                            response, "Số điện thoại đã tồn tại!"),
                         "Cảnh báo",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
@@ -218,7 +253,17 @@ namespace MiniSupermarket.WinForms
                     return;
                 }
 
-                response.EnsureSuccessStatusCode();
+                if (!response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show(
+                        await ApiClientService.ExtractErrorMessageAsync(
+                            response, "Không thể thêm khách hàng!"),
+                        "Cảnh báo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    return;
+                }
 
                 MessageBox.Show(
                     "Thêm khách hàng thành công!");
@@ -233,8 +278,7 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-
-        // Nút cập nhật khách hàng
+        // 8. Nút cập nhật khách hàng
         private async void btnUpdate_Click(
             object? sender, EventArgs e)
         {
@@ -269,8 +313,7 @@ namespace MiniSupermarket.WinForms
             try
             {
                 // 5. Tạo HttpClient có JWT Token
-                using var client =
-                    ApiClientService.CreateAuthenticatedClient();
+                using var client = GetAuthenticatedClient();
 
                 using var response = await client
                     .PutAsJsonAsync(
@@ -292,12 +335,26 @@ namespace MiniSupermarket.WinForms
                 if (response.StatusCode == HttpStatusCode.Conflict)
                 {
                     MessageBox.Show(
-                        "Số điện thoại đã tồn tại!");
+                        await ApiClientService.ExtractErrorMessageAsync(
+                            response, "Số điện thoại đã tồn tại!"),
+                        "Cảnh báo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
 
                     return;
                 }
 
-                response.EnsureSuccessStatusCode();
+                if (!response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show(
+                        await ApiClientService.ExtractErrorMessageAsync(
+                            response, "Không thể cập nhật khách hàng!"),
+                        "Cảnh báo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    return;
+                }
 
                 // 8. Thông báo thành công
                 MessageBox.Show(
@@ -317,13 +374,11 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-
-
         // 9. Nút xóa khách hàng
         private async void btnDelete_Click(
             object? sender, EventArgs e)
         {
-            // BỔ SUNG: Kiểm tra quyền người dùng
+            // Kiểm tra quyền người dùng
             if (SessionManager.CurrentRole != "Admin")
             {
                 MessageBox.Show(
@@ -357,12 +412,31 @@ namespace MiniSupermarket.WinForms
             try
             {
                 // Gọi API có đính kèm JWT Token
-                using var client = ApiClientService.CreateAuthenticatedClient();
+                using var client = GetAuthenticatedClient();
 
                 using var response = await client
                     .DeleteAsync($"customers/{id}");
 
-                response.EnsureSuccessStatusCode();
+                if (response.StatusCode == HttpStatusCode.Forbidden)
+                {
+                    MessageBox.Show(
+                        "Bạn không có quyền xóa khách hàng!",
+                        "Cảnh báo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show(
+                        await ApiClientService.ExtractErrorMessageAsync(
+                            response, "Không thể xóa khách hàng!"),
+                        "Cảnh báo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
 
                 MessageBox.Show(
                     "Xóa khách hàng thành công!");
@@ -376,7 +450,6 @@ namespace MiniSupermarket.WinForms
                     "Lỗi xóa: " + ex.Message);
             }
         }
-
 
         // 10. Nút tìm kiếm khách hàng
         private async void btnSearch_Click(
@@ -392,7 +465,7 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                using var client = ApiClientService.CreateAuthenticatedClient();
+                using var client = GetAuthenticatedClient();
                 var customers = await client
                     .GetFromJsonAsync<List<CustomerDto>>(
                         $"customers/search?keyword={Uri.EscapeDataString(keyword)}");
@@ -433,7 +506,7 @@ namespace MiniSupermarket.WinForms
             public int RewardPoints { get; set; }
 
             public string MembershipRank { get; set; }
-                = "Thường";
+                = "Chuẩn";
         }
     }
 }

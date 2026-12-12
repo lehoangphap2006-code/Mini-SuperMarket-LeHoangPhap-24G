@@ -9,7 +9,7 @@ using MiniSupermarket.API.Data;
 
 namespace MiniSupermarket.API.Migrations
 {
-    [DbContext(typeof(MiniSupermarketDbContext))]
+    [DbContext(typeof(SupermarketDbContext))]
     partial class MiniSupermarketDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
@@ -35,8 +35,8 @@ namespace MiniSupermarket.API.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Description")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
                     b.HasKey("CategoryId");
 
@@ -84,8 +84,8 @@ namespace MiniSupermarket.API.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CustomerId"));
 
                     b.Property<string>("Address")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("CustomerName")
                         .IsRequired()
@@ -99,8 +99,8 @@ namespace MiniSupermarket.API.Migrations
 
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
+                        .HasMaxLength(15)
+                        .HasColumnType("varchar(15)");
 
                     b.Property<int>("RewardPoints")
                         .HasColumnType("int");
@@ -118,8 +118,8 @@ namespace MiniSupermarket.API.Migrations
                             CustomerId = 1,
                             Address = "Quận 1, TP.HCM",
                             CustomerName = "Nguyễn Văn A",
-                            MembershipRank = "Bạc",
-                            PhoneNumber = "0900123456",
+                            MembershipRank = "Vàng",
+                            PhoneNumber = "0901122334",
                             RewardPoints = 150
                         },
                         new
@@ -128,7 +128,7 @@ namespace MiniSupermarket.API.Migrations
                             Address = "Quận 3, TP.HCM",
                             CustomerName = "Trần Thị B",
                             MembershipRank = "Bạc",
-                            PhoneNumber = "0911887766",
+                            PhoneNumber = "0918877665",
                             RewardPoints = 50
                         },
                         new
@@ -137,7 +137,7 @@ namespace MiniSupermarket.API.Migrations
                             Address = "TP. Thủ Đức",
                             CustomerName = "Lê Văn C",
                             MembershipRank = "Chuẩn",
-                            PhoneNumber = "0988334455",
+                            PhoneNumber = "0983344556",
                             RewardPoints = 10
                         });
                 });
@@ -150,16 +150,16 @@ namespace MiniSupermarket.API.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductId"));
 
+                    b.Property<string>("Barcode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("ProductCode")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("ProductName")
                         .IsRequired()
@@ -174,6 +174,98 @@ namespace MiniSupermarket.API.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            ProductId = 1,
+                            Barcode = "8934567890001",
+                            CategoryId = 1,
+                            Price = 25000m,
+                            ProductName = "Bánh quy bơ 200g",
+                            StockQuantity = 50
+                        },
+                        new
+                        {
+                            ProductId = 2,
+                            Barcode = "8934567890002",
+                            CategoryId = 1,
+                            Price = 18000m,
+                            ProductName = "Kẹo dẻo trái cây 150g",
+                            StockQuantity = 80
+                        },
+                        new
+                        {
+                            ProductId = 3,
+                            Barcode = "8934567890003",
+                            CategoryId = 2,
+                            Price = 6000m,
+                            ProductName = "Nước suối 500ml",
+                            StockQuantity = 100
+                        },
+                        new
+                        {
+                            ProductId = 4,
+                            Barcode = "8934567890004",
+                            CategoryId = 2,
+                            Price = 10000m,
+                            ProductName = "Trà xanh 455ml",
+                            StockQuantity = 60
+                        },
+                        new
+                        {
+                            ProductId = 5,
+                            Barcode = "8934567890005",
+                            CategoryId = 3,
+                            Price = 34000m,
+                            ProductName = "Sữa tươi không đường 1L",
+                            StockQuantity = 40
+                        },
+                        new
+                        {
+                            ProductId = 6,
+                            Barcode = "8934567890006",
+                            CategoryId = 3,
+                            Price = 7000m,
+                            ProductName = "Sữa chua có đường 100g",
+                            StockQuantity = 120
+                        },
+                        new
+                        {
+                            ProductId = 7,
+                            Barcode = "8934567890007",
+                            CategoryId = 4,
+                            Price = 4500m,
+                            ProductName = "Mì ăn liền vị tôm 75g",
+                            StockQuantity = 200
+                        },
+                        new
+                        {
+                            ProductId = 8,
+                            Barcode = "8934567890008",
+                            CategoryId = 4,
+                            Price = 9000m,
+                            ProductName = "Phở bò ăn liền 65g",
+                            StockQuantity = 75
+                        },
+                        new
+                        {
+                            ProductId = 9,
+                            Barcode = "8934567890009",
+                            CategoryId = 5,
+                            Price = 45000m,
+                            ProductName = "Dầu ăn thực vật 1L",
+                            StockQuantity = 30
+                        },
+                        new
+                        {
+                            ProductId = 10,
+                            Barcode = "8934567890010",
+                            CategoryId = 5,
+                            Price = 32000m,
+                            ProductName = "Nước mắm 500ml",
+                            StockQuantity = 35
+                        });
                 });
 
             modelBuilder.Entity("MiniSupermarket.API.Models.Product", b =>

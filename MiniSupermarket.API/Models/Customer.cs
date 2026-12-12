@@ -1,4 +1,4 @@
-﻿
+
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -18,13 +18,15 @@ namespace MiniSupermarket.API.Models
             = string.Empty;
 
         [Required(ErrorMessage = "Số điện thoại không được để trống!")]
+        [StringLength(15)]
+        [Column(TypeName = "varchar(15)")]
         [RegularExpression(@"^0\d{9}$",
             ErrorMessage = "Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0!")]
         public string PhoneNumber { get; set; }
             = string.Empty;
 
-        [StringLength(250,
-            ErrorMessage = "Địa chỉ không được vượt quá 250 ký tự!")]
+        [StringLength(200,
+            ErrorMessage = "Địa chỉ không được vượt quá 200 ký tự!")]
         public string? Address { get; set; }
 
         [Range(0, 1000000,
