@@ -1,4 +1,4 @@
-﻿namespace MiniSupermarket.WinForms
+namespace MiniSupermarket.WinForms
 {
     partial class FromCategoryManagement
     {
@@ -40,7 +40,7 @@
             btnLoad = new Button();
             btnAdd = new Button();
             btnUpdate = new Button();
-            bntDelete = new Button();
+            btnDelete = new Button();
             btnSearch = new Button();
             dgvCategories = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)dgvCategories).BeginInit();
@@ -166,16 +166,16 @@
             btnUpdate.UseVisualStyleBackColor = true;
             btnUpdate.Click += btnUpdate_Click;
             // 
-            // bntDelete
+            // btnDelete
             // 
-            bntDelete.Location = new Point(690, 387);
-            bntDelete.Margin = new Padding(3, 4, 3, 4);
-            bntDelete.Name = "bntDelete";
-            bntDelete.Size = new Size(90, 41);
-            bntDelete.TabIndex = 12;
-            bntDelete.Text = "xóa";
-            bntDelete.UseVisualStyleBackColor = true;
-            bntDelete.Click += btnDelete_Click;
+            btnDelete.Location = new Point(690, 387);
+            btnDelete.Margin = new Padding(3, 4, 3, 4);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(90, 41);
+            btnDelete.TabIndex = 12;
+            btnDelete.Text = "xóa";
+            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
             // 
             // btnSearch
             // 
@@ -214,7 +214,7 @@
             ClientSize = new Size(1019, 825);
             Controls.Add(dgvCategories);
             Controls.Add(btnSearch);
-            Controls.Add(bntDelete);
+            Controls.Add(btnDelete);
             Controls.Add(btnUpdate);
             Controls.Add(btnAdd);
             Controls.Add(btnLoad);
@@ -231,7 +231,7 @@
             Name = "FromCategoryManagement";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "quản lý nhóm hàng hóa ";
-            Load += FormCategoryManagement_Load;
+            Load += FromCategoryManagement_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCategories).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -251,7 +251,7 @@
         private Button btnLoad;
         private Button btnAdd;
         private Button btnUpdate;
-        private Button bntDelete;
+        private Button btnDelete;
         private Button btnSearch;
         private DataGridView dgvCategories;
     }

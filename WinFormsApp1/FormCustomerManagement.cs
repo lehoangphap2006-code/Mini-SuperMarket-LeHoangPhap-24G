@@ -10,6 +10,11 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FormCustomerManagement : Form
     {
+        private HttpClient GetAuthenticatedClient()
+        {
+            return ApiClientService.CreateAuthenticatedClient();
+        }
+
         public FormCustomerManagement()
         {
             InitializeComponent();
@@ -31,22 +36,38 @@ namespace MiniSupermarket.WinForms
         }
 
         // 1. Tự động tải dữ liệu khi mở Form
+
         private async void FormCustomerManagement_Load(
             object? sender, EventArgs e)
         {
-            bool isAdmin =
-                SessionManager.CurrentRole == "Admin";
+            bool isAdmin = SessionManager.CurrentRole == "Admin";
+            bool isCashier = SessionManager.CurrentRole == "Cashier";
+            bool isAuthorized = isAdmin || isCashier;
 
+            // Admin và Cashier đều được sử dụng
+            btnLoad.Enabled = isAuthorized;
+            btnAdd.Enabled = isAuthorized;
+            btnSearch.Enabled = isAuthorized;
+
+            // Cashier vẫn bấm được nút cập nhật
+            btnUpdate.Enabled = isAuthorized;
+
+            // Chỉ Admin được bấm nút xóa
             btnDelete.Enabled = isAdmin;
 
-            btnDelete.Text = isAdmin
-                ? "Xóa"
-                : "Không có quyền";
+            // Nội dung nút
+            btnUpdate.Text = "Cập nhật";
+            btnDelete.Text = "Xóa";
+
+            txtId.ReadOnly = true;
 
             this.Text = "Quản lý khách hàng - Quyền: "
                 + SessionManager.CurrentRole;
 
-            await LoadDataAsync();
+            if (isAuthorized)
+            {
+                await LoadDataAsync();
+            }
         }
 
         // 2. Lấy danh sách khách hàng
@@ -212,10 +233,24 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // 8. Nút cập nhật khách hàng
+
+        // Nút cập nhật khách hàng
         private async void btnUpdate_Click(
             object? sender, EventArgs e)
         {
+            // 1. Kiểm tra quyền cập nhật
+            if (SessionManager.CurrentRole != "Admin")
+            {
+                MessageBox.Show(
+                    "Bạn không có quyền cập nhật khách hàng!",
+                    "Không có quyền truy cập",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            // 2. Kiểm tra khách hàng được chọn
             if (!int.TryParse(txtId.Text, out int id))
             {
                 MessageBox.Show(
@@ -224,19 +259,36 @@ namespace MiniSupermarket.WinForms
                 return;
             }
 
+            // 3. Kiểm tra dữ liệu đầu vào
             if (!ValidateInputs())
                 return;
 
+            // 4. Lấy thông tin khách hàng
             var customer = GetCustomerFromInputs(id);
 
             try
             {
-                using var client = ApiClientService.CreateAuthenticatedClient();
+                // 5. Tạo HttpClient có JWT Token
+                using var client =
+                    ApiClientService.CreateAuthenticatedClient();
+
                 using var response = await client
                     .PutAsJsonAsync(
                         $"customers/{id}", customer);
 
-                // Kiểm tra trùng số điện thoại
+                // 6. Kiểm tra quyền từ Backend
+                if (response.StatusCode == HttpStatusCode.Forbidden)
+                {
+                    MessageBox.Show(
+                        "Bạn không có quyền cập nhật khách hàng!",
+                        "Cảnh báo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    return;
+                }
+
+                // 7. Kiểm tra trùng số điện thoại
                 if (response.StatusCode == HttpStatusCode.Conflict)
                 {
                     MessageBox.Show(
@@ -247,9 +299,14 @@ namespace MiniSupermarket.WinForms
 
                 response.EnsureSuccessStatusCode();
 
+                // 8. Thông báo thành công
                 MessageBox.Show(
-                    "Cập nhật khách hàng thành công!");
+                    "Cập nhật khách hàng thành công!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
 
+                // 9. Tải lại dữ liệu và xóa ô nhập
                 await LoadDataAsync();
                 ClearInputs();
             }
@@ -260,10 +317,25 @@ namespace MiniSupermarket.WinForms
             }
         }
 
+
+
         // 9. Nút xóa khách hàng
         private async void btnDelete_Click(
             object? sender, EventArgs e)
         {
+            // BỔ SUNG: Kiểm tra quyền người dùng
+            if (SessionManager.CurrentRole != "Admin")
+            {
+                MessageBox.Show(
+                    "Bạn không có quyền xóa khách hàng!",
+                    "Cảnh báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            // Kiểm tra mã khách hàng
             if (!int.TryParse(txtId.Text, out int id))
             {
                 MessageBox.Show(
@@ -272,6 +344,7 @@ namespace MiniSupermarket.WinForms
                 return;
             }
 
+            // Xác nhận trước khi xóa
             var confirm = MessageBox.Show(
                 "Bạn có chắc muốn xóa khách hàng này?",
                 "Xác nhận xóa",
@@ -283,7 +356,9 @@ namespace MiniSupermarket.WinForms
 
             try
             {
+                // Gọi API có đính kèm JWT Token
                 using var client = ApiClientService.CreateAuthenticatedClient();
+
                 using var response = await client
                     .DeleteAsync($"customers/{id}");
 
@@ -301,6 +376,7 @@ namespace MiniSupermarket.WinForms
                     "Lỗi xóa: " + ex.Message);
             }
         }
+
 
         // 10. Nút tìm kiếm khách hàng
         private async void btnSearch_Click(

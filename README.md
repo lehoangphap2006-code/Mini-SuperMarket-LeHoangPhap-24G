@@ -54,7 +54,7 @@ Frontend sử dụng Windows Forms và HttpClient
 
 \- Định dạng dữ liệu: JSON
 
-\- Lưu trữ: In-Memory Data
+\- Lưu trữ: Microsoft SQL Server
 
 \- Quản lý mã nguồn: GitHub
 
@@ -216,15 +216,23 @@ Frontend sử dụng Windows Forms và HttpClient
 
 
 
-\## 9. Lưu ý
+\## 9. Cơ sở dữ liệu
 
 
 
-Dữ liệu được lưu trong RAM.
+Dữ liệu được lưu trong SQL Server LocalDB bằng EF Core Code-First.
 
-Khi khởi động lại Backend, dữ liệu sẽ
 
-trở về trạng thái ban đầu.
+
+- Database: `MiniSupermarketDb`
+
+- Chuỗi kết nối: `DefaultConnection`
+
+- Bảng chính: `Categories`, `Products`, `Customers`
+
+- Migration: `dotnet ef migrations add <TenMigration>`
+
+- Cập nhật database: `dotnet ef database update`
 
 
 
@@ -242,15 +250,12 @@ trở về trạng thái ban đầu.
 - Admin: `admin` / `123456`
 - Cashier: `cashier` / `123456`
 
-\## 12. Tác giả
+## 12. Buổi thực hành 3
 
-
-
-\- Sinh viên: \[Họ tên]
-
-\- MSSV: \[Mã số sinh viên]
-
-\- Lớp: \[Lớp học phần]
-
+- Thêm Entity Framework Core SQL Server và EF Core Tools.
+- Tạo `MiniSupermarketDbContext` và quan hệ Category - Product.
+- Tạo migration và cập nhật database bằng `Update-Database`.
+- Chuyển Customers/Categories API sang EF Core async.
+- Kiểm tra CRUD bằng Swagger và WinForms.
 
 

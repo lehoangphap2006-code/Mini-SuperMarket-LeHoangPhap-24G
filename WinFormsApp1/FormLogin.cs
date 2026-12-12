@@ -1,3 +1,4 @@
+
 using System;
 using System.Windows.Forms;
 
@@ -8,21 +9,26 @@ namespace MiniSupermarket.WinForms
         public FormLogin()
         {
             InitializeComponent();
+
+            txtPass.UseSystemPasswordChar = true;
         }
 
-        private async void btnLogin_Click(object? sender, EventArgs e)
+        private async void btnLogin_Click(
+            object? sender, EventArgs e)
         {
-            var username = txtUser.Text.Trim();
-            var password = txtPass.Text.Trim();
+            string username = txtUser.Text.Trim();
+            string password = txtPass.Text;
 
-            if (string.IsNullOrWhiteSpace(username)
-                || string.IsNullOrWhiteSpace(password))
+            // Kiểm tra dữ liệu nhập
+            if (string.IsNullOrWhiteSpace(username) ||
+                string.IsNullOrWhiteSpace(password))
             {
                 MessageBox.Show(
                     "Vui lòng nhập đầy đủ tài khoản và mật khẩu!",
                     "Cảnh báo",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
+
                 return;
             }
 
@@ -30,27 +36,38 @@ namespace MiniSupermarket.WinForms
 
             try
             {
-                if (!await ApiClientService.LoginAsync(username, password))
+                // Gọi API đăng nhập
+                bool success = await ApiClientService
+                    .LoginAsync(username, password);
+
+                if (!success)
                 {
                     MessageBox.Show(
                         "Sai tài khoản hoặc mật khẩu!",
                         "Đăng nhập thất bại",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
+
                     return;
                 }
 
                 MessageBox.Show(
-                    $"Đăng nhập thành công với quyền: {SessionManager.CurrentRole}",
+                    $"Đăng nhập thành công với quyền: " +
+                    SessionManager.CurrentRole,
                     "Thông báo",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-                Hide();
+                // Mở giao diện menu chính
                 using var mainForm = new Form1();
-                mainForm.ShowDialog(this);
-                SessionManager.Clear();
-                Close();
+
+                this.Hide();
+
+                mainForm.ShowDialog();
+
+                SessionManager.ClearSession();
+
+                this.Close();
             }
             catch (Exception ex)
             {
@@ -63,7 +80,9 @@ namespace MiniSupermarket.WinForms
             finally
             {
                 if (!IsDisposed)
+                {
                     btnLogin.Enabled = true;
+                }
             }
         }
     }
