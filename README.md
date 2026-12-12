@@ -309,5 +309,11 @@ Dữ liệu được lưu trong SQL Server LocalDB bằng EF Core Code-First.
 - Kiểm tra CRUD bằng Swagger và WinForms.
 
 ---
+## 13. THÔNG TIN SINH VIÊN
+
+- Họ và tên: Lê Hoàng pháp 
+- MSSV:2124110229
+- Đề tài: Hệ thống quản lý siêu thị mini (MiniSupermarket)
+- Công nghệ: ASP.NET Core Web API và Windows Forms
 
 ⭐ MINI SUPERMARKET SYSTEM – C# & ASP.NET CORE
