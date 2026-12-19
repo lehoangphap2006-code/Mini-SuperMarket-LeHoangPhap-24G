@@ -92,6 +92,16 @@ namespace MiniSupermarket.API.Controllers
             var category = await _context.Categories.FindAsync(id);
             if (category == null)
                 return NotFound(new { message = "Không tìm thấy nhóm hàng cần xóa!" });
+
+            bool hasProducts = await _context.Products
+                .AsNoTracking()
+                .AnyAsync(product => product.CategoryId == id);
+            if (hasProducts)
+                return Conflict(new
+                {
+                    message = "Không thể xóa nhóm hàng đang có sản phẩm!"
+                });
+
             _context.Categories.Remove(category);
             await _context.SaveChangesAsync();
             return NoContent();

@@ -27,5 +27,8 @@ namespace MiniSupermarket.API.Models
 
         [ForeignKey("CategoryId")]
         public virtual Category? Category { get; set; }
+
+        public ICollection<OrderDetail> OrderDetails { get; set; }
+            = new List<OrderDetail>();
     }
 }

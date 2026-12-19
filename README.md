@@ -46,7 +46,7 @@ Hệ thống quản lý siêu thị mini được xây dựng theo mô hình **C
 - Lấy chi tiết theo ID (`GET /api/customers/{id}`).
 - Tìm kiếm theo tên hoặc số điện thoại (`GET /api/customers/search?keyword=...`).
 - Thêm khách hàng (`POST /api/customers`), kiểm tra trùng số điện thoại (`409 Conflict` & Unique Index).
-- Cập nhật thông tin, điểm tích lũy và hạng thành viên (`Chuẩn`, `Bạc`, `Vàng`, `Kim cương`) (`PUT /api/customers/{id}`, yêu cầu quyền `Admin`).
+- Cập nhật thông tin, điểm tích lũy và hạng thành viên (`Chuẩn`, `Bạc`, `Vàng`, `Bạch Kim`) (`PUT /api/customers/{id}`, yêu cầu quyền `Admin`).
 - Xóa khách hàng (`DELETE /api/customers/{id}`, yêu cầu quyền `Admin`).
 
 ## 5. Cấu trúc Solution
@@ -114,6 +114,9 @@ Hệ thống quản lý siêu thị mini được xây dựng theo mô hình **C
 - **`Categories`**: Nạp sẵn 5 nhóm hàng mẫu (`CategoryId` 1–5).
 - **`Products`**: Liên kết khóa ngoại `CategoryId` tới `Categories`, nạp sẵn 10 sản phẩm mẫu kèm mã vạch `Barcode`.
 - **`Customers`**: Nạp sẵn 3 khách hàng mẫu (`Nguyễn Văn A` - Vàng/150đ, `Trần Thị B` - Bạc/50đ, `Lê Văn C` - Chuẩn/10đ) với chỉ mục duy nhất (`UNIQUE`) trên `PhoneNumber`.
+- **`Users`**: Nạp 15 tài khoản mẫu, lưu mật khẩu dạng PBKDF2 hash và đảm bảo `Username` là duy nhất.
+- **`Orders`**: Nạp 15 hóa đơn mẫu, liên kết khách hàng qua `CustomerId` và dùng mã hóa đơn duy nhất.
+- **`OrderDetails`**: Nạp 15 dòng chi tiết mẫu, liên kết hóa đơn/sản phẩm, kiểm tra `Quantity > 0`.
 
 ### Lệnh EF Core Migrations
 - **Trong Visual Studio (Package Manager Console - Default project: `MiniSupermarket.API`):**

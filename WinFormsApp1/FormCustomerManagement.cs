@@ -20,7 +20,7 @@ namespace MiniSupermarket.WinForms
         {
             InitializeComponent();
 
-            // Khởi tạo hạng thành viên theo chuẩn CSDL (Chuẩn, Bạc, Vàng, Kim cương)
+            // Khởi tạo hạng thành viên theo chuẩn CSDL
             if (cboMembershipRank.Items.Count == 0)
             {
                 cboMembershipRank.Items.AddRange(
@@ -29,7 +29,7 @@ namespace MiniSupermarket.WinForms
                         "Chuẩn",
                         "Bạc",
                         "Vàng",
-                        "Kim cương"
+                        "Bạch Kim"
                     });
             }
 
@@ -49,8 +49,8 @@ namespace MiniSupermarket.WinForms
             btnAdd.Enabled = isAuthorized;
             btnSearch.Enabled = isAuthorized;
 
-            // Cashier vẫn bấm được nút cập nhật (Backend kiểm soát quyền Admin)
-            btnUpdate.Enabled = isAuthorized;
+            // Chỉ Admin được quyền cập nhật khách hàng
+            btnUpdate.Enabled = isAdmin;
 
             // Chỉ Admin được bấm nút xóa
             btnDelete.Enabled = isAdmin;
