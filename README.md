@@ -146,7 +146,7 @@ Hệ thống quản lý siêu thị mini được xây dựng theo mô hình **C
 
 ## 10. THÔNG TIN SINH VIÊN
 
-- Họ và tên: Lê Thanh Dinh
-- MSSV:2124110222
+- Họ và tên: Lê Hoàng Pháp
+- MSSV:2124110229
 - Đề tài: Hệ thống quản lý siêu thị mini (MiniSupermarket)
 - Công nghệ: ASP.NET Core Web API và Windows Forms
