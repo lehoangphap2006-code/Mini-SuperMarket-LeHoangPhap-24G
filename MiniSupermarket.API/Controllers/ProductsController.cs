@@ -19,7 +19,7 @@ namespace MiniSupermarket.API.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = "Admin,Warehouse")]
+        [Authorize(Roles = "Admin,Cashier,Warehouse")]
         public async Task<ActionResult<IEnumerable<ProductResponse>>> GetAll(
             [FromQuery] int? categoryId = null,
             [FromQuery] string? barcode = null)

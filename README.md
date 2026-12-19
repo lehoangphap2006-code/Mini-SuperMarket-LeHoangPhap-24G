@@ -37,8 +37,8 @@ Hệ thống quản lý siêu thị mini được xây dựng theo mô hình **C
 - Hỗ trợ đăng xuất và đóng màn hình nghiệp vụ đang mở.
 
 ### Bán hàng tại quầy (POS)
-- Quét/tìm sản phẩm bằng mã vạch, lập giỏ hàng và tính tổng tiền/tiền thối.
-- Hỗ trợ khách lẻ không cần nhập SĐT; khách thành viên nhập SĐT hợp lệ để được cộng điểm.
+- Quét mã vạch hoặc xem/tìm danh sách sản phẩm chỉ đọc; nhấp đúp để thêm sản phẩm vào giỏ hàng.
+- Tính tổng tiền/tiền thối; hỗ trợ khách lẻ không cần nhập SĐT và khách thành viên nhập SĐT để tích điểm.
 - Checkout kiểm tra tồn kho và giá ở API, lưu hóa đơn cùng chi tiết trong transaction, trừ kho; đơn khách lẻ không ghi nhận điểm.
 
 ### Quản lý sản phẩm & tài khoản
@@ -83,7 +83,7 @@ Hệ thống quản lý siêu thị mini được xây dựng theo mô hình **C
 ### `WinFormsApp1` (`MiniSupermarket.WinForms`)
 - `FormLogin.cs` — Màn hình đăng nhập
 - `FormMainShell.cs` — Sidebar, điều hướng theo vai trò và nhúng form con
-- `FormPOS.cs` — Quầy bán hàng, quét mã vạch và thanh toán
+- `FormPOS.cs` — Quầy bán hàng, xem sản phẩm, quét mã vạch và thanh toán
 - `FromCategoryManagement.cs` — Giao diện quản lý nhóm hàng hóa
 - `FormProductManagement.cs` — Quản lý sản phẩm và tồn kho
 - `FormCustomerManagement.cs` — Giao diện quản lý khách hàng
@@ -124,7 +124,7 @@ Hệ thống quản lý siêu thị mini được xây dựng theo mô hình **C
 ### Product, Order & User API
 | Method | Endpoint | Chức năng | Phân quyền |
 |---|---|---|---|
-| GET | `/api/products` | Lọc sản phẩm theo danh mục/mã vạch | `Admin`, `Warehouse` |
+| GET | `/api/products` | Xem/lọc sản phẩm (Cashier chỉ đọc) | `Admin`, `Cashier`, `Warehouse` |
 | GET | `/api/products/barcode/{barcode}` | Tra cứu mã vạch tại POS | `Admin`, `Cashier` |
 | POST | `/api/products` | Thêm sản phẩm | `Admin`, `Warehouse` |
 | PUT | `/api/products/{id}` | Cập nhật sản phẩm | `Admin`, `Warehouse` |
