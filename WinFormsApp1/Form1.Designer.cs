@@ -1,4 +1,4 @@
-﻿namespace MiniSupermarket.WinForms
+namespace MiniSupermarket.WinForms
 {
     partial class Form1
     {
@@ -31,6 +31,7 @@
             button1 = new Button();
             button2 = new Button();
             button3 = new Button();
+            btnLogout = new Button();
             label1 = new Label();
             SuspendLayout();
             // 
@@ -64,6 +65,16 @@
             button3.UseVisualStyleBackColor = true;
             button3.Click += btnExit_Click;
             // 
+            // btnLogout
+            // 
+            btnLogout.Location = new Point(150, 370);
+            btnLogout.Name = "btnLogout";
+            btnLogout.Size = new Size(380, 50);
+            btnLogout.TabIndex = 3;
+            btnLogout.Text = "Đăng xuất";
+            btnLogout.UseVisualStyleBackColor = true;
+            btnLogout.Click += btnLogout_Click;
+            // 
             // label1
             // 
             label1.AutoSize = true;
@@ -80,11 +91,13 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(912, 450);
             Controls.Add(label1);
+            Controls.Add(btnLogout);
             Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(button1);
             Name = "Form1";
-            Text = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Hệ thống Quản lý Siêu thị Mini";
             ResumeLayout(false);
             PerformLayout();
         }
@@ -94,6 +107,7 @@
         private Button button1;
         private Button button2;
         private Button button3;
+        private Button btnLogout;
         private Label label1;
     }
 }

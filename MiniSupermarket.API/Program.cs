@@ -13,7 +13,7 @@ var jwtSecret = builder.Configuration["JwtSettings:Secret"]
 var connectionString = builder.Configuration
     .GetConnectionString("DefaultConnection");
 
-builder.Services.AddDbContext<MiniSupermarketDbContext>(options =>
+builder.Services.AddDbContext<SupermarketDbContext>(options =>
     options.UseSqlServer(connectionString));
 
 builder.Services
@@ -70,6 +70,11 @@ var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
+    await using var scope = app.Services.CreateAsyncScope();
+    var dbContext = scope.ServiceProvider
+        .GetRequiredService<SupermarketDbContext>();
+    await dbContext.Database.MigrateAsync();
+
     app.UseSwagger();
     app.UseSwaggerUI();
 }

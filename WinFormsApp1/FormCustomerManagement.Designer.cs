@@ -1,4 +1,4 @@
-﻿namespace MiniSupermarket.WinForms
+namespace MiniSupermarket.WinForms
 {
     partial class FormCustomerManagement
     {
@@ -80,7 +80,7 @@
             lblId.Name = "lblId";
             lblId.Size = new Size(127, 23);
             lblId.TabIndex = 30;
-            lblId.Text = "mã khách hàng  ";
+            lblId.Text = "Mã khách hàng:";
             // 
             // lblCustomerName
             // 
@@ -88,7 +88,7 @@
             lblCustomerName.Name = "lblCustomerName";
             lblCustomerName.Size = new Size(127, 23);
             lblCustomerName.TabIndex = 29;
-            lblCustomerName.Text = "tên khách hàng";
+            lblCustomerName.Text = "Tên khách hàng:";
             // 
             // lblPhoneNumber
             // 
@@ -96,7 +96,7 @@
             lblPhoneNumber.Name = "lblPhoneNumber";
             lblPhoneNumber.Size = new Size(127, 23);
             lblPhoneNumber.TabIndex = 28;
-            lblPhoneNumber.Text = "số điện thoại ";
+            lblPhoneNumber.Text = "Số điện thoại:";
             // 
             // lblAddress
             // 
@@ -104,7 +104,7 @@
             lblAddress.Name = "lblAddress";
             lblAddress.Size = new Size(127, 23);
             lblAddress.TabIndex = 27;
-            lblAddress.Text = "địa chỉ";
+            lblAddress.Text = "Địa chỉ:";
             // 
             // lblRewardPoints
             // 
@@ -112,7 +112,7 @@
             lblRewardPoints.Name = "lblRewardPoints";
             lblRewardPoints.Size = new Size(127, 23);
             lblRewardPoints.TabIndex = 26;
-            lblRewardPoints.Text = "điểm tích lũy ";
+            lblRewardPoints.Text = "Điểm tích lũy:";
             // 
             // lblMembershipRank
             // 
@@ -120,7 +120,7 @@
             lblMembershipRank.Name = "lblMembershipRank";
             lblMembershipRank.Size = new Size(127, 23);
             lblMembershipRank.TabIndex = 25;
-            lblMembershipRank.Text = "hàng thành viên ";
+            lblMembershipRank.Text = "Hạng thành viên:";
             // 
             // lblKeyword
             // 
@@ -128,7 +128,7 @@
             lblKeyword.Name = "lblKeyword";
             lblKeyword.Size = new Size(127, 23);
             lblKeyword.TabIndex = 24;
-            lblKeyword.Text = "TIM KIEM";
+            lblKeyword.Text = "Tìm kiếm:";
             // 
             // txtId
             // 
@@ -179,7 +179,7 @@
             // 
             cboMembershipRank.DropDownStyle = ComboBoxStyle.DropDownList;
             cboMembershipRank.FormattingEnabled = true;
-            cboMembershipRank.Items.AddRange(new object[] { "Thường", "Bạc", "Vàng", "Kim cương" });
+            cboMembershipRank.Items.AddRange(new object[] { "Chuẩn", "Bạc", "Vàng", "Kim cương" });
             cboMembershipRank.Location = new Point(173, 262);
             cboMembershipRank.Name = "cboMembershipRank";
             cboMembershipRank.Size = new Size(275, 28);
@@ -309,42 +309,6 @@
             PerformLayout();
         }
 
-        private static void ConfigureLabel(Label label, string text, int x, int y)
-        {
-            label.AutoSize = true;
-            label.Font = new Font("Segoe UI", 10F);
-            label.ForeColor = Color.FromArgb(45, 52, 62);
-            label.Location = new Point(x, y + 3);
-            label.Name = "lbl" + text.Replace(" ", string.Empty).Replace(":", string.Empty);
-            label.Size = new Size(120, 19);
-            label.TabIndex = 1;
-            label.Text = text;
-        }
-
-        private static void ConfigureTextBox(TextBox textBox, string name, int x, int y, int width)
-        {
-            textBox.Font = new Font("Segoe UI", 10F);
-            textBox.Location = new Point(x, y);
-            textBox.Name = name;
-            textBox.Size = new Size(width, 27);
-            textBox.TabIndex = 2;
-        }
-
-        private static void ConfigureButton(Button button, string text, string name, int x, int y, int width)
-        {
-            button.BackColor = Color.FromArgb(226, 235, 246);
-            button.FlatStyle = FlatStyle.Flat;
-            button.FlatAppearance.BorderColor = Color.FromArgb(165, 178, 194);
-            button.Font = new Font("Segoe UI", 10F);
-            button.Location = new Point(x, y);
-            button.Name = name;
-            button.Size = new Size(width, 40);
-            button.TabIndex = 7;
-            button.Text = text;
-            button.UseVisualStyleBackColor = false;
-        }
-
         #endregion
-
-            }
-        }
+    }
+}

@@ -10,7 +10,7 @@ using MiniSupermarket.API.Data;
 
 namespace MiniSupermarket.API.Migrations
 {
-    [DbContext(typeof(MiniSupermarketDbContext))]
+    [DbContext(typeof(SupermarketDbContext))]
     [Migration("20261212024314_InitialCreateDatabase")]
     partial class InitialCreateDatabase
     {
