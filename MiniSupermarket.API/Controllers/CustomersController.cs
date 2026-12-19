@@ -79,7 +79,6 @@ namespace MiniSupermarket.API.Controllers
 
         // 5. UPDATE: Cập nhật thông tin và hạng thẻ của khách hàng
         [HttpPut("{id:int}")]
-        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(int id, [FromBody] Customer input)
         {
             var customer = await _context.Customers.FindAsync(id);
@@ -102,14 +101,16 @@ namespace MiniSupermarket.API.Controllers
             return NoContent();
         }
 
-        // 6. DELETE: Xóa tài khoản khách hàng khỏi hệ thống
+        // 6. DELETE: Xóa khách hàng chưa phát sinh hóa đơn
         [HttpDelete("{id:int}")]
-        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var customer = await _context.Customers.FindAsync(id);
             if (customer == null)
                 return NotFound(new { message = "Không tìm thấy khách hàng cần xóa!" });
+            if (await _context.Orders.AnyAsync(order => order.CustomerId == id))
+                return Conflict(new { message = "Không thể xóa khách hàng đã phát sinh hóa đơn!" });
+
             _context.Customers.Remove(customer);
             await _context.SaveChangesAsync();
             return NoContent();

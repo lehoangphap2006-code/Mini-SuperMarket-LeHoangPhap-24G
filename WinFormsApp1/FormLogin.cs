@@ -58,8 +58,8 @@ namespace MiniSupermarket.WinForms
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-                // Mở giao diện menu chính
-                using var mainForm = new Form1();
+                // Mở khung làm việc đơn cửa sổ
+                using var mainForm = new FormMainShell();
 
                 this.Hide();
 

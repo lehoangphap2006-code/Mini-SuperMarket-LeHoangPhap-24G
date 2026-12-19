@@ -8,7 +8,7 @@ namespace MiniSupermarket.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    [Authorize(Roles = "Admin,Warehouse")]
     public class CategoriesController : ControllerBase
     {
         private readonly SupermarketDbContext _context;
@@ -70,7 +70,7 @@ namespace MiniSupermarket.API.Controllers
 
         // 5. UPDATE: Cập nhật nhóm hàng vào Database
         [HttpPut("{id}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Update(int id, [FromBody] Category updateCategory)
         {
             var category = await _context.Categories.FindAsync(id);
@@ -86,7 +86,7 @@ namespace MiniSupermarket.API.Controllers
 
         // 6. DELETE: Xóa nhóm hàng khỏi Database
         [HttpDelete("{id}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Warehouse")]
         public async Task<IActionResult> Delete(int id)
         {
             var category = await _context.Categories.FindAsync(id);
