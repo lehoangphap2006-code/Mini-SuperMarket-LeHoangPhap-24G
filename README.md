@@ -143,3 +143,10 @@ Hệ thống quản lý siêu thị mini được xây dựng theo mô hình **C
 - **Swagger UI:** `https://localhost:7123/swagger`
 - **Admin:** `admin` / `123456`
 - **Cashier:** `cashier` / `123456`
+
+## 10. THÔNG TIN SINH VIÊN
+
+- Họ và tên: Lê Thanh Dinh
+- MSSV:2124110222
+- Đề tài: Hệ thống quản lý siêu thị mini (MiniSupermarket)
+- Công nghệ: ASP.NET Core Web API và Windows Forms
