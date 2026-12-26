@@ -15,6 +15,7 @@ namespace MiniSupermarket.WinForms
         private readonly ComboBox _category = new();
         private readonly ComboBox _filterCategory = new();
         private readonly TextBox _searchBarcode = new();
+        private readonly SplitContainer _split = new();
 
         public FormProductManagement()
         {
@@ -42,16 +43,78 @@ namespace MiniSupermarket.WinForms
             top.Controls.Add(refresh);
             Controls.Add(top);
 
-            var split = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Vertical, SplitterDistance = 650, FixedPanel = FixedPanel.Panel2 };
-            Controls.Add(split);
+            _split.Dock = DockStyle.Fill;
+            _split.Orientation = Orientation.Vertical;
+            _split.FixedPanel = FixedPanel.Panel2;
+            _split.SizeChanged += (_, _) => AdjustSplitDistance();
+            Controls.Add(_split);
             _grid.Dock = DockStyle.Fill;
             _grid.ReadOnly = true;
             _grid.AllowUserToAddRows = false;
+            _grid.AllowUserToDeleteRows = false;
+            _grid.AllowUserToResizeRows = false;
+            _grid.AutoGenerateColumns = false;
             _grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             _grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             _grid.MultiSelect = false;
+            _grid.RowHeadersVisible = false;
+            _grid.ColumnHeadersVisible = true;
+            _grid.ColumnHeadersHeight = 38;
+            _grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            _grid.EnableHeadersVisualStyles = false;
+            _grid.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(239, 243, 248);
+            _grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(35, 44, 64);
+            _grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9, FontStyle.Bold);
+            _grid.DefaultCellStyle.Font = new Font("Segoe UI", 9);
+            _grid.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            _grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
+            _grid.GridColor = Color.FromArgb(226, 232, 240);
+            _grid.RowTemplate.Height = 34;
+            _grid.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ProductRowDto.ProductId),
+                HeaderText = "ID",
+                FillWeight = 8,
+                MinimumWidth = 42
+            });
+            _grid.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ProductRowDto.Barcode),
+                HeaderText = "Mã vạch",
+                FillWeight = 19,
+                MinimumWidth = 96
+            });
+            _grid.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ProductRowDto.ProductName),
+                HeaderText = "Tên sản phẩm",
+                FillWeight = 30,
+                MinimumWidth = 120
+            });
+            _grid.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ProductRowDto.Price),
+                HeaderText = "Đơn giá",
+                FillWeight = 14,
+                MinimumWidth = 75,
+                DefaultCellStyle = new DataGridViewCellStyle { Format = "N0" }
+            });
+            _grid.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ProductRowDto.StockQuantity),
+                HeaderText = "Tồn kho",
+                FillWeight = 11,
+                MinimumWidth = 65
+            });
+            _grid.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = nameof(ProductRowDto.CategoryName),
+                HeaderText = "Danh mục",
+                FillWeight = 18,
+                MinimumWidth = 90
+            });
             _grid.CellClick += Grid_CellClick;
-            split.Panel1.Controls.Add(_grid);
+            _split.Panel1.Controls.Add(_grid);
 
             var details = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 9, Padding = new Padding(12) };
             details.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 115));
@@ -80,7 +143,19 @@ namespace MiniSupermarket.WinForms
                 actions.Controls.Add(button);
             }
             details.Controls.Add(actions, 1, 6);
-            split.Panel2.Controls.Add(details);
+            _split.Panel2.Controls.Add(details);
+        }
+
+        private void AdjustSplitDistance()
+        {
+            int availableWidth = _split.ClientSize.Width - _split.SplitterWidth;
+            int maximumLeftWidth = availableWidth - _split.Panel2MinSize;
+            if (maximumLeftWidth < _split.Panel1MinSize)
+                return;
+
+            int preferredLeftWidth = (int)(availableWidth * 0.62);
+            _split.SplitterDistance = Math.Clamp(
+                preferredLeftWidth, _split.Panel1MinSize, maximumLeftWidth);
         }
 
         private static void AddField(TableLayoutPanel panel, int row, string label, Control control)
@@ -98,6 +173,7 @@ namespace MiniSupermarket.WinForms
                 Close();
                 return;
             }
+            AdjustSplitDistance();
             await LoadCategoriesAsync();
             await LoadProductsAsync();
         }

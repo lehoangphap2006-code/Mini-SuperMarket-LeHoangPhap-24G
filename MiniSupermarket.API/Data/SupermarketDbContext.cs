@@ -19,6 +19,7 @@ namespace MiniSupermarket.API.Data
         public DbSet<User> Users => Set<User>();
         public DbSet<Order> Orders => Set<Order>();
         public DbSet<OrderDetail> OrderDetails => Set<OrderDetail>();
+        public DbSet<ProjectInfo> ProjectInfo => Set<ProjectInfo>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -65,7 +66,13 @@ namespace MiniSupermarket.API.Data
                 .HasForeignKey(detail => detail.ProductId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // 1. SEEDER CATEGORIES (5 danh mục mẫu theo tài liệu Buổi 3)
+            modelBuilder.Entity<ProjectInfo>().HasData(new ProjectInfo
+            {
+                ProjectInfoId = 1,
+                ProjectTitle = "Nghiên cứu và Xây dựng Ứng dụng Quản lý Cửa hàng Bán lẻ sử dụng .NET Core Web API — Siêu thị Mini Zen Mart"
+            });
+
+            // Danh mục mẫu cho các nhóm hàng của cửa hàng bán lẻ Zen Mart.
             modelBuilder.Entity<Category>().HasData(
                 new Category
                 {
@@ -96,7 +103,17 @@ namespace MiniSupermarket.API.Data
                     CategoryId = 5,
                     CategoryName = "Gia vị & Dầu ăn",
                     Description = "Nước mắm, hạt nêm, dầu thực vật"
-                }
+                },
+                new Category { CategoryId = 6, CategoryName = "Thịt & Hải sản", Description = "Thịt tươi, cá và hải sản đông lạnh" },
+                new Category { CategoryId = 7, CategoryName = "Rau củ quả", Description = "Rau củ tươi và trái cây" },
+                new Category { CategoryId = 8, CategoryName = "Đồ dùng gia đình", Description = "Hóa phẩm vệ sinh và đồ dùng nhà bếp" },
+                new Category { CategoryId = 9, CategoryName = "Chăm sóc cá nhân", Description = "Mỹ phẩm, kem đánh răng và dầu gội" },
+                new Category { CategoryId = 10, CategoryName = "Đồ ăn chế biến", Description = "Thức ăn đông lạnh và đồ ăn đóng gói" },
+                new Category { CategoryId = 11, CategoryName = "Bánh mì & Ngũ cốc", Description = "Bánh mì, ngũ cốc và yến mạch" },
+                new Category { CategoryId = 12, CategoryName = "Trứng & Đậu hũ", Description = "Trứng gà, trứng vịt và các loại đậu hũ" },
+                new Category { CategoryId = 13, CategoryName = "Cafe & Cacao", Description = "Cafe, cacao và bột uống" },
+                new Category { CategoryId = 14, CategoryName = "Thực phẩm khô", Description = "Gạo, bún, miến và ngũ cốc khô" },
+                new Category { CategoryId = 15, CategoryName = "Đồ dùng văn phòng", Description = "Giấy, bút và vật dụng văn phòng" }
             );
 
             // 2. SEEDER PRODUCTS
@@ -190,7 +207,27 @@ namespace MiniSupermarket.API.Data
                     Price = 32000,
                     StockQuantity = 35,
                     CategoryId = 5
-                }
+                },
+                new Product { ProductId = 11, Barcode = "8934567890011", ProductName = "Thịt heo ba rọi 500g", Price = 85000, StockQuantity = 25, CategoryId = 6 },
+                new Product { ProductId = 12, Barcode = "8934567890012", ProductName = "Cá basa phi lê 500g", Price = 58000, StockQuantity = 30, CategoryId = 6 },
+                new Product { ProductId = 13, Barcode = "8934567890013", ProductName = "Cải thảo 1kg", Price = 22000, StockQuantity = 45, CategoryId = 7 },
+                new Product { ProductId = 14, Barcode = "8934567890014", ProductName = "Táo đỏ 1kg", Price = 65000, StockQuantity = 35, CategoryId = 7 },
+                new Product { ProductId = 15, Barcode = "8934567890015", ProductName = "Nước lau sàn 1L", Price = 39000, StockQuantity = 40, CategoryId = 8 },
+                new Product { ProductId = 16, Barcode = "8934567890016", ProductName = "Nước rửa chén 750ml", Price = 28000, StockQuantity = 45, CategoryId = 8 },
+                new Product { ProductId = 17, Barcode = "8934567890017", ProductName = "Kem đánh răng bạc hà 180g", Price = 32000, StockQuantity = 50, CategoryId = 9 },
+                new Product { ProductId = 18, Barcode = "8934567890018", ProductName = "Dầu gội thảo mộc 650ml", Price = 89000, StockQuantity = 30, CategoryId = 9 },
+                new Product { ProductId = 19, Barcode = "8934567890019", ProductName = "Há cảo đông lạnh 500g", Price = 52000, StockQuantity = 28, CategoryId = 10 },
+                new Product { ProductId = 20, Barcode = "8934567890020", ProductName = "Chả giò đông lạnh 400g", Price = 45000, StockQuantity = 32, CategoryId = 10 },
+                new Product { ProductId = 21, Barcode = "8934567890021", ProductName = "Bánh mì sandwich 400g", Price = 22000, StockQuantity = 24, CategoryId = 11 },
+                new Product { ProductId = 22, Barcode = "8934567890022", ProductName = "Yến mạch nguyên hạt 500g", Price = 58000, StockQuantity = 26, CategoryId = 11 },
+                new Product { ProductId = 23, Barcode = "8934567890023", ProductName = "Trứng gà sạch hộp 10 quả", Price = 35000, StockQuantity = 40, CategoryId = 12 },
+                new Product { ProductId = 24, Barcode = "8934567890024", ProductName = "Đậu hũ non 300g", Price = 12000, StockQuantity = 35, CategoryId = 12 },
+                new Product { ProductId = 25, Barcode = "8934567890025", ProductName = "Cà phê rang xay 500g", Price = 105000, StockQuantity = 22, CategoryId = 13 },
+                new Product { ProductId = 26, Barcode = "8934567890026", ProductName = "Bột cacao nguyên chất 200g", Price = 68000, StockQuantity = 20, CategoryId = 13 },
+                new Product { ProductId = 27, Barcode = "8934567890027", ProductName = "Gạo thơm Jasmine 5kg", Price = 148000, StockQuantity = 30, CategoryId = 14 },
+                new Product { ProductId = 28, Barcode = "8934567890028", ProductName = "Bún khô gạo lứt 500g", Price = 26000, StockQuantity = 34, CategoryId = 14 },
+                new Product { ProductId = 29, Barcode = "8934567890029", ProductName = "Khăn giấy rút 2 lớp 10 gói", Price = 42000, StockQuantity = 38, CategoryId = 15 },
+                new Product { ProductId = 30, Barcode = "8934567890030", ProductName = "Vở học sinh 96 trang", Price = 12000, StockQuantity = 60, CategoryId = 15 }
             );
 
             // 3. SEEDER CUSTOMERS (15 khách hàng mẫu theo dữ liệu yêu cầu)

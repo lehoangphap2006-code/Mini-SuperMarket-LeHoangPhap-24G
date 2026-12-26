@@ -17,77 +17,6 @@ namespace MiniSupermarket.API.Controllers
             _context = context;
         }
 
-        [HttpPost("checkout")]
-        [Authorize(Roles = "Admin,Cashier")]
-        public async Task<IActionResult> Checkout(CheckoutRequest request)
-        {
-            if (request.Items == null || request.Items.Count == 0)
-                return BadRequest(new { message = "Giỏ hàng đang trống!" });
-            if (request.Items.Any(item => item.ProductId <= 0 || item.Quantity <= 0))
-                return BadRequest(new { message = "Sản phẩm và số lượng không hợp lệ!" });
-
-            await using var transaction = await _context.Database.BeginTransactionAsync(
-                System.Data.IsolationLevel.Serializable);
-            var phone = request.CustomerPhone?.Trim();
-            var customer = string.IsNullOrWhiteSpace(phone)
-                ? null
-                : await _context.Customers.FirstOrDefaultAsync(item => item.PhoneNumber == phone);
-            if (!string.IsNullOrWhiteSpace(phone) && customer == null)
-                return BadRequest(new { message = "Không tìm thấy khách hàng theo số điện thoại đã nhập!" });
-
-            var orderDetails = new List<OrderDetail>();
-            decimal total = 0;
-            int totalItems = 0;
-
-            foreach (var item in request.Items.GroupBy(item => item.ProductId)
-                .Select(group => new CheckoutItem(group.Key, group.Sum(item => item.Quantity))))
-            {
-                var product = await _context.Products
-                    .FirstOrDefaultAsync(product => product.ProductId == item.ProductId);
-                if (product == null)
-                    return BadRequest(new { message = $"Không tìm thấy sản phẩm ID {item.ProductId}!" });
-                if (product.StockQuantity < item.Quantity)
-                    return Conflict(new { message = $"Sản phẩm {product.ProductName} không đủ tồn kho!" });
-
-                product.StockQuantity -= item.Quantity;
-                decimal lineTotal = product.Price * item.Quantity;
-                total += lineTotal;
-                totalItems += item.Quantity;
-                orderDetails.Add(new OrderDetail
-                {
-                    ProductId = product.ProductId,
-                    Quantity = item.Quantity,
-                    UnitPrice = product.Price,
-                    LineTotal = lineTotal
-                });
-            }
-
-            int earnedPoints = customer == null ? 0 : (int)(total / 1000m);
-            var order = new Order
-            {
-                OrderCode = $"HD-{DateTime.Now:yyyyMMddHHmmssfff}",
-                CreatedDate = DateTime.Now,
-                CashierUsername = User.Identity?.Name ?? string.Empty,
-                CustomerId = customer?.CustomerId,
-                TotalItems = totalItems,
-                FinalAmount = total,
-                RewardPoints = earnedPoints,
-                OrderDetails = orderDetails
-            };
-            if (customer != null)
-            {
-                customer.RewardPoints += earnedPoints;
-                customer.MembershipRank = customer.RewardPoints >= 500 ? "Bạch Kim"
-                    : customer.RewardPoints >= 200 ? "Vàng"
-                    : customer.RewardPoints >= 50 ? "Bạc" : "Chuẩn";
-            }
-
-            _context.Orders.Add(order);
-            await _context.SaveChangesAsync();
-            await transaction.CommitAsync();
-            return Ok(new { order.OrderId, order.OrderCode, order.FinalAmount, order.TotalItems, order.RewardPoints });
-        }
-
         [HttpGet("report")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetReport([FromQuery] DateOnly date)
@@ -119,8 +48,75 @@ namespace MiniSupermarket.API.Controllers
                 BestSellerQuantity = bestSeller?.QuantitySold ?? 0
             });
         }
+
+        [HttpGet("my-sales")]
+        [Authorize(Roles = "Cashier")]
+        public async Task<IActionResult> GetMySales(
+            [FromQuery] DateOnly? fromDate = null,
+            [FromQuery] DateOnly? toDate = null,
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 50)
+        {
+            if (page < 1 || pageSize is < 1 or > 100)
+                return BadRequest(new { message = "Trang phải lớn hơn 0 và pageSize từ 1 đến 100." });
+            if (fromDate.HasValue && toDate.HasValue && fromDate > toDate)
+                return BadRequest(new { message = "Từ ngày phải nhỏ hơn hoặc bằng đến ngày." });
+
+            string? cashierUsername = User.Identity?.Name;
+            if (string.IsNullOrWhiteSpace(cashierUsername))
+                return Unauthorized(new { message = "Không xác định được tài khoản thu ngân." });
+
+            var orders = _context.Orders
+                .AsNoTracking()
+                .Where(order => order.CashierUsername == cashierUsername);
+            if (fromDate is DateOnly startDate)
+            {
+                var start = startDate.ToDateTime(TimeOnly.MinValue);
+                orders = orders.Where(order => order.CreatedDate >= start);
+            }
+            if (toDate is DateOnly endDate)
+            {
+                var endExclusive = endDate.AddDays(1).ToDateTime(TimeOnly.MinValue);
+                orders = orders.Where(order => order.CreatedDate < endExclusive);
+            }
+
+            int totalOrders = await orders.CountAsync();
+            int skip = (int)Math.Min((long)(page - 1) * pageSize, int.MaxValue);
+            var data = await orders
+                .OrderByDescending(order => order.CreatedDate)
+                .ThenByDescending(order => order.OrderId)
+                .Skip(skip)
+                .Take(pageSize)
+                .Select(order => new
+                {
+                    order.OrderId,
+                    order.OrderCode,
+                    order.CreatedDate,
+                    CustomerName = order.Customer == null
+                        ? "Khách lẻ"
+                        : order.Customer.CustomerName,
+                    order.TotalItems,
+                    order.FinalAmount,
+                    order.RewardPoints,
+                    Items = order.OrderDetails.Select(detail => new
+                    {
+                        detail.ProductId,
+                        ProductName = detail.Product!.ProductName,
+                        detail.Quantity,
+                        detail.UnitPrice,
+                        detail.LineTotal
+                    }).ToList()
+                })
+                .ToListAsync();
+
+            return Ok(new
+            {
+                page,
+                pageSize,
+                totalOrders,
+                data
+            });
+        }
     }
 
-    public sealed record CheckoutItem(int ProductId, int Quantity);
-    public sealed record CheckoutRequest(string? CustomerPhone, List<CheckoutItem> Items);
 }

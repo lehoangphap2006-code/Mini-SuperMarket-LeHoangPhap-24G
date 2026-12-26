@@ -73,6 +73,66 @@ namespace MiniSupermarket.API.Migrations
                             CategoryId = 5,
                             CategoryName = "Gia vị & Dầu ăn",
                             Description = "Nước mắm, hạt nêm, dầu thực vật"
+                        },
+                        new
+                        {
+                            CategoryId = 6,
+                            CategoryName = "Thịt & Hải sản",
+                            Description = "Thịt tươi, cá và hải sản đông lạnh"
+                        },
+                        new
+                        {
+                            CategoryId = 7,
+                            CategoryName = "Rau củ quả",
+                            Description = "Rau củ tươi và trái cây"
+                        },
+                        new
+                        {
+                            CategoryId = 8,
+                            CategoryName = "Đồ dùng gia đình",
+                            Description = "Hóa phẩm vệ sinh và đồ dùng nhà bếp"
+                        },
+                        new
+                        {
+                            CategoryId = 9,
+                            CategoryName = "Chăm sóc cá nhân",
+                            Description = "Mỹ phẩm, kem đánh răng và dầu gội"
+                        },
+                        new
+                        {
+                            CategoryId = 10,
+                            CategoryName = "Đồ ăn chế biến",
+                            Description = "Thức ăn đông lạnh và đồ ăn đóng gói"
+                        },
+                        new
+                        {
+                            CategoryId = 11,
+                            CategoryName = "Bánh mì & Ngũ cốc",
+                            Description = "Bánh mì, ngũ cốc và yến mạch"
+                        },
+                        new
+                        {
+                            CategoryId = 12,
+                            CategoryName = "Trứng & Đậu hũ",
+                            Description = "Trứng gà, trứng vịt và các loại đậu hũ"
+                        },
+                        new
+                        {
+                            CategoryId = 13,
+                            CategoryName = "Cafe & Cacao",
+                            Description = "Cafe, cacao và bột uống"
+                        },
+                        new
+                        {
+                            CategoryId = 14,
+                            CategoryName = "Thực phẩm khô",
+                            Description = "Gạo, bún, miến và ngũ cốc khô"
+                        },
+                        new
+                        {
+                            CategoryId = 15,
+                            CategoryName = "Đồ dùng văn phòng",
+                            Description = "Giấy, bút và vật dụng văn phòng"
                         });
                 });
 
@@ -761,6 +821,211 @@ namespace MiniSupermarket.API.Migrations
                             Price = 32000m,
                             ProductName = "Nước mắm 500ml",
                             StockQuantity = 35
+                        },
+                        new
+                        {
+                            ProductId = 11,
+                            Barcode = "8934567890011",
+                            CategoryId = 6,
+                            Price = 85000m,
+                            ProductName = "Thịt heo ba rọi 500g",
+                            StockQuantity = 25
+                        },
+                        new
+                        {
+                            ProductId = 12,
+                            Barcode = "8934567890012",
+                            CategoryId = 6,
+                            Price = 58000m,
+                            ProductName = "Cá basa phi lê 500g",
+                            StockQuantity = 30
+                        },
+                        new
+                        {
+                            ProductId = 13,
+                            Barcode = "8934567890013",
+                            CategoryId = 7,
+                            Price = 22000m,
+                            ProductName = "Cải thảo 1kg",
+                            StockQuantity = 45
+                        },
+                        new
+                        {
+                            ProductId = 14,
+                            Barcode = "8934567890014",
+                            CategoryId = 7,
+                            Price = 65000m,
+                            ProductName = "Táo đỏ 1kg",
+                            StockQuantity = 35
+                        },
+                        new
+                        {
+                            ProductId = 15,
+                            Barcode = "8934567890015",
+                            CategoryId = 8,
+                            Price = 39000m,
+                            ProductName = "Nước lau sàn 1L",
+                            StockQuantity = 40
+                        },
+                        new
+                        {
+                            ProductId = 16,
+                            Barcode = "8934567890016",
+                            CategoryId = 8,
+                            Price = 28000m,
+                            ProductName = "Nước rửa chén 750ml",
+                            StockQuantity = 45
+                        },
+                        new
+                        {
+                            ProductId = 17,
+                            Barcode = "8934567890017",
+                            CategoryId = 9,
+                            Price = 32000m,
+                            ProductName = "Kem đánh răng bạc hà 180g",
+                            StockQuantity = 50
+                        },
+                        new
+                        {
+                            ProductId = 18,
+                            Barcode = "8934567890018",
+                            CategoryId = 9,
+                            Price = 89000m,
+                            ProductName = "Dầu gội thảo mộc 650ml",
+                            StockQuantity = 30
+                        },
+                        new
+                        {
+                            ProductId = 19,
+                            Barcode = "8934567890019",
+                            CategoryId = 10,
+                            Price = 52000m,
+                            ProductName = "Há cảo đông lạnh 500g",
+                            StockQuantity = 28
+                        },
+                        new
+                        {
+                            ProductId = 20,
+                            Barcode = "8934567890020",
+                            CategoryId = 10,
+                            Price = 45000m,
+                            ProductName = "Chả giò đông lạnh 400g",
+                            StockQuantity = 32
+                        },
+                        new
+                        {
+                            ProductId = 21,
+                            Barcode = "8934567890021",
+                            CategoryId = 11,
+                            Price = 22000m,
+                            ProductName = "Bánh mì sandwich 400g",
+                            StockQuantity = 24
+                        },
+                        new
+                        {
+                            ProductId = 22,
+                            Barcode = "8934567890022",
+                            CategoryId = 11,
+                            Price = 58000m,
+                            ProductName = "Yến mạch nguyên hạt 500g",
+                            StockQuantity = 26
+                        },
+                        new
+                        {
+                            ProductId = 23,
+                            Barcode = "8934567890023",
+                            CategoryId = 12,
+                            Price = 35000m,
+                            ProductName = "Trứng gà sạch hộp 10 quả",
+                            StockQuantity = 40
+                        },
+                        new
+                        {
+                            ProductId = 24,
+                            Barcode = "8934567890024",
+                            CategoryId = 12,
+                            Price = 12000m,
+                            ProductName = "Đậu hũ non 300g",
+                            StockQuantity = 35
+                        },
+                        new
+                        {
+                            ProductId = 25,
+                            Barcode = "8934567890025",
+                            CategoryId = 13,
+                            Price = 105000m,
+                            ProductName = "Cà phê rang xay 500g",
+                            StockQuantity = 22
+                        },
+                        new
+                        {
+                            ProductId = 26,
+                            Barcode = "8934567890026",
+                            CategoryId = 13,
+                            Price = 68000m,
+                            ProductName = "Bột cacao nguyên chất 200g",
+                            StockQuantity = 20
+                        },
+                        new
+                        {
+                            ProductId = 27,
+                            Barcode = "8934567890027",
+                            CategoryId = 14,
+                            Price = 148000m,
+                            ProductName = "Gạo thơm Jasmine 5kg",
+                            StockQuantity = 30
+                        },
+                        new
+                        {
+                            ProductId = 28,
+                            Barcode = "8934567890028",
+                            CategoryId = 14,
+                            Price = 26000m,
+                            ProductName = "Bún khô gạo lứt 500g",
+                            StockQuantity = 34
+                        },
+                        new
+                        {
+                            ProductId = 29,
+                            Barcode = "8934567890029",
+                            CategoryId = 15,
+                            Price = 42000m,
+                            ProductName = "Khăn giấy rút 2 lớp 10 gói",
+                            StockQuantity = 38
+                        },
+                        new
+                        {
+                            ProductId = 30,
+                            Barcode = "8934567890030",
+                            CategoryId = 15,
+                            Price = 12000m,
+                            ProductName = "Vở học sinh 96 trang",
+                            StockQuantity = 60
+                        });
+                });
+
+            modelBuilder.Entity("MiniSupermarket.API.Models.ProjectInfo", b =>
+                {
+                    b.Property<int>("ProjectInfoId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProjectInfoId"));
+
+                    b.Property<string>("ProjectTitle")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.HasKey("ProjectInfoId");
+
+                    b.ToTable("ProjectInfo");
+
+                    b.HasData(
+                        new
+                        {
+                            ProjectInfoId = 1,
+                            ProjectTitle = "Nghiên cứu và Xây dựng Ứng dụng Quản lý Cửa hàng Bán lẻ sử dụng .NET Core Web API — Siêu thị Mini Zen Mart"
                         });
                 });
 

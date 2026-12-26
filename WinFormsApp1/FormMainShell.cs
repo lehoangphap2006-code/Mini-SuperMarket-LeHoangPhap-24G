@@ -19,13 +19,14 @@ namespace MiniSupermarket.WinForms
         private readonly Button _categoryButton = new() { Text = "Quản lý danh mục" };
         private readonly Button _productButton = new() { Text = "Quản lý sản phẩm" };
         private readonly Button _customerButton = new() { Text = "Quản lý khách hàng" };
+        private readonly Button _salesHistoryButton = new() { Text = "Lịch sử bán hàng" };
         private readonly Button _reportsButton = new() { Text = "Báo cáo doanh thu" };
         private readonly Button _usersButton = new() { Text = "Quản trị tài khoản" };
         private readonly Button _logoutButton = new() { Text = "Đăng xuất" };
 
         public FormMainShell()
         {
-            Text = "Hệ thống Quản lý Bán lẻ & Tồn kho Siêu thị Mini";
+            Text = "Zen Mart | Quản lý cửa hàng bán lẻ";
             StartPosition = FormStartPosition.CenterScreen;
             MinimumSize = new Size(1050, 650);
             Size = new Size(1280, 760);
@@ -44,7 +45,7 @@ namespace MiniSupermarket.WinForms
 
             var logo = new Label
             {
-                Text = "MiniMart POS",
+                Text = "ZEN MART",
                 ForeColor = Color.White,
                 Font = new Font("Segoe UI", 16, FontStyle.Bold),
                 Dock = DockStyle.Top,
@@ -74,6 +75,7 @@ namespace MiniSupermarket.WinForms
             AddMenuButton(menu, _categoryButton, "Quản lý danh mục", Category_Click);
             AddMenuButton(menu, _productButton, "Quản lý sản phẩm", Product_Click);
             AddMenuButton(menu, _customerButton, "Quản lý khách hàng", Customer_Click);
+            AddMenuButton(menu, _salesHistoryButton, "LỊCH SỬ BÁN HÀNG", SalesHistory_Click);
             AddMenuButton(menu, _reportsButton, "Báo cáo doanh thu", Reports_Click);
             AddMenuButton(menu, _usersButton, "Quản trị tài khoản", Users_Click);
 
@@ -137,6 +139,7 @@ namespace MiniSupermarket.WinForms
             _categoryButton.Visible = role == "Admin" || role == "Warehouse";
             _productButton.Visible = role == "Admin" || role == "Warehouse";
             _customerButton.Visible = role == "Admin" || role == "Cashier";
+            _salesHistoryButton.Visible = role == "Cashier";
             _reportsButton.Visible = role == "Admin";
             _usersButton.Visible = role == "Admin";
 
@@ -202,6 +205,12 @@ namespace MiniSupermarket.WinForms
         {
             if (SessionManager.CurrentRole is not ("Admin" or "Cashier")) return;
             OpenChildForm(new FormCustomerManagement(), "QUẢN LÝ KHÁCH HÀNG & TÍCH ĐIỂM", _customerButton);
+        }
+
+        private void SalesHistory_Click(object? sender, EventArgs e)
+        {
+            if (SessionManager.CurrentRole != "Cashier") return;
+            OpenChildForm(new FormSalesHistory(), "LỊCH SỬ BÁN HÀNG", _salesHistoryButton);
         }
 
         private void Reports_Click(object? sender, EventArgs e)
