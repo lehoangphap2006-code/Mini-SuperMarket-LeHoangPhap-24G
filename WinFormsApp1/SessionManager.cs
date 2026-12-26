@@ -18,6 +18,12 @@ namespace MiniSupermarket.WinForms
         public static string CurrentRole { get; set; }
             = string.Empty;
 
+        public static string CurrentUsername { get; set; }
+            = string.Empty;
+
+        public static string CurrentFullName { get; set; }
+            = string.Empty;
+
         // Kiểm tra đã đăng nhập chưa
         public static bool IsLoggedIn =>
             !string.IsNullOrWhiteSpace(JwtToken);
@@ -27,6 +33,8 @@ namespace MiniSupermarket.WinForms
         {
             JwtToken = string.Empty;
             CurrentRole = string.Empty;
+            CurrentUsername = string.Empty;
+            CurrentFullName = string.Empty;
         }
     }
 
@@ -73,6 +81,12 @@ namespace MiniSupermarket.WinForms
 
             SessionManager.CurrentRole = doc.RootElement
                 .GetProperty("role").GetString()
+                ?? string.Empty;
+            SessionManager.CurrentUsername = doc.RootElement
+                .GetProperty("username").GetString()
+                ?? string.Empty;
+            SessionManager.CurrentFullName = doc.RootElement
+                .GetProperty("fullName").GetString()
                 ?? string.Empty;
 
             return SessionManager.IsLoggedIn;

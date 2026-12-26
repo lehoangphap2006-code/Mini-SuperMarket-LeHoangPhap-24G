@@ -36,5 +36,8 @@ namespace MiniSupermarket.API.Models
         [StringLength(50)]
         public string MembershipRank { get; set; }
             = "Chuẩn";
+
+        public ICollection<Order> Orders { get; set; }
+            = new List<Order>();
     }
 }

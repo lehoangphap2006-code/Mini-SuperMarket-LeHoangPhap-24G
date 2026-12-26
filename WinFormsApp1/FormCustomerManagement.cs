@@ -20,7 +20,7 @@ namespace MiniSupermarket.WinForms
         {
             InitializeComponent();
 
-            // Khởi tạo hạng thành viên theo chuẩn CSDL (Chuẩn, Bạc, Vàng, Kim cương)
+            // Khởi tạo hạng thành viên theo chuẩn CSDL
             if (cboMembershipRank.Items.Count == 0)
             {
                 cboMembershipRank.Items.AddRange(
@@ -29,7 +29,7 @@ namespace MiniSupermarket.WinForms
                         "Chuẩn",
                         "Bạc",
                         "Vàng",
-                        "Kim cương"
+                        "Bạch Kim"
                     });
             }
 
@@ -40,20 +40,15 @@ namespace MiniSupermarket.WinForms
         private async void FormCustomerManagement_Load(
             object? sender, EventArgs e)
         {
-            bool isAdmin = SessionManager.CurrentRole == "Admin";
-            bool isCashier = SessionManager.CurrentRole == "Cashier";
-            bool isAuthorized = isAdmin || isCashier;
+            bool isAuthorized = SessionManager.CurrentRole is "Admin" or "Cashier";
 
             // Admin và Cashier đều được sử dụng
             btnLoad.Enabled = isAuthorized;
             btnAdd.Enabled = isAuthorized;
             btnSearch.Enabled = isAuthorized;
 
-            // Cashier vẫn bấm được nút cập nhật (Backend kiểm soát quyền Admin)
             btnUpdate.Enabled = isAuthorized;
-
-            // Chỉ Admin được bấm nút xóa
-            btnDelete.Enabled = isAdmin;
+            btnDelete.Enabled = isAuthorized;
 
             // Nội dung nút
             btnUpdate.Text = "Cập nhật";
@@ -283,7 +278,7 @@ namespace MiniSupermarket.WinForms
             object? sender, EventArgs e)
         {
             // 1. Kiểm tra quyền cập nhật
-            if (SessionManager.CurrentRole != "Admin")
+            if (SessionManager.CurrentRole is not ("Admin" or "Cashier"))
             {
                 MessageBox.Show(
                     "Bạn không có quyền cập nhật khách hàng!",
@@ -379,7 +374,7 @@ namespace MiniSupermarket.WinForms
             object? sender, EventArgs e)
         {
             // Kiểm tra quyền người dùng
-            if (SessionManager.CurrentRole != "Admin")
+            if (SessionManager.CurrentRole is not ("Admin" or "Cashier"))
             {
                 MessageBox.Show(
                     "Bạn không có quyền xóa khách hàng!",

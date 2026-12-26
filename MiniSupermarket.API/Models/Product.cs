@@ -18,7 +18,7 @@ namespace MiniSupermarket.API.Models
         [StringLength(150)]
         public string ProductName { get; set; } = string.Empty;
 
-        [Column(TypeName = "decimal(18,2)")]
+        [Column("SellingPrice", TypeName = "decimal(18,2)")]
         public decimal Price { get; set; }
 
         public int StockQuantity { get; set; }
@@ -27,5 +27,8 @@ namespace MiniSupermarket.API.Models
 
         [ForeignKey("CategoryId")]
         public virtual Category? Category { get; set; }
+
+        public ICollection<OrderDetail> OrderDetails { get; set; }
+            = new List<OrderDetail>();
     }
 }

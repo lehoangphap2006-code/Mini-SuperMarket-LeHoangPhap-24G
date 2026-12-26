@@ -179,7 +179,7 @@ namespace MiniSupermarket.WinForms
             // 
             cboMembershipRank.DropDownStyle = ComboBoxStyle.DropDownList;
             cboMembershipRank.FormattingEnabled = true;
-            cboMembershipRank.Items.AddRange(new object[] { "Chuẩn", "Bạc", "Vàng", "Kim cương" });
+            cboMembershipRank.Items.AddRange(new object[] { "Chuẩn", "Bạc", "Vàng", "Bạch Kim" });
             cboMembershipRank.Location = new Point(173, 262);
             cboMembershipRank.Name = "cboMembershipRank";
             cboMembershipRank.Size = new Size(275, 28);

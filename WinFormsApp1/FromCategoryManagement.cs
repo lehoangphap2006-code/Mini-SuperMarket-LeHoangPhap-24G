@@ -25,18 +25,13 @@ namespace MiniSupermarket.WinForms
         private async void FromCategoryManagement_Load(
             object? sender, EventArgs e)
         {
-            bool isAdmin = SessionManager.CurrentRole == "Admin";
-            bool isCashier = SessionManager.CurrentRole == "Cashier";
-            bool isAuthorized = isAdmin || isCashier;
+            bool isAuthorized = SessionManager.CurrentRole is "Admin" or "Warehouse";
 
-            // Admin và Cashier đều được tải dữ liệu và tìm kiếm
             btnLoad.Enabled = isAuthorized;
             btnSearch.Enabled = isAuthorized;
-
-            // Chỉ Admin được thêm, cập nhật hoặc xóa nhóm hàng
-            btnAdd.Enabled = isAdmin;
-            btnUpdate.Enabled = isAdmin;
-            btnDelete.Enabled = isAdmin;
+            btnAdd.Enabled = isAuthorized;
+            btnUpdate.Enabled = isAuthorized;
+            btnDelete.Enabled = isAuthorized;
 
             // Nội dung nút
             btnUpdate.Text = "Cập nhật";
@@ -130,7 +125,7 @@ namespace MiniSupermarket.WinForms
         private async void btnAdd_Click(
             object? sender, EventArgs e)
         {
-            if (SessionManager.CurrentRole != "Admin")
+            if (SessionManager.CurrentRole is not ("Admin" or "Warehouse"))
             {
                 MessageBox.Show(
                     "Bạn không có quyền thêm nhóm hàng!",
@@ -181,7 +176,7 @@ namespace MiniSupermarket.WinForms
             object? sender, EventArgs e)
         {
             // Kiểm tra quyền cập nhật
-            if (SessionManager.CurrentRole != "Admin")
+            if (SessionManager.CurrentRole is not ("Admin" or "Warehouse"))
             {
                 MessageBox.Show(
                     "Bạn không có quyền cập nhật nhóm hàng!",
@@ -253,7 +248,7 @@ namespace MiniSupermarket.WinForms
             object? sender, EventArgs e)
         {
             // Kiểm tra quyền xóa
-            if (SessionManager.CurrentRole != "Admin")
+            if (SessionManager.CurrentRole is not ("Admin" or "Warehouse"))
             {
                 MessageBox.Show(
                     "Bạn không có quyền xóa nhóm hàng!",
