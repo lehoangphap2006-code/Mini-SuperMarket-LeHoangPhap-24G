@@ -97,7 +97,7 @@ namespace MiniSupermarket.WinForms
             Controls.Add(button1);
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Hệ thống Quản lý Siêu thị Mini";
+            Text = "Zen Mart | Quản lý cửa hàng bán lẻ";
             ResumeLayout(false);
             PerformLayout();
         }

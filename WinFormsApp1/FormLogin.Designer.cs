@@ -84,7 +84,7 @@ namespace MiniSupermarket.WinForms
             MinimizeBox = false;
             Name = "FormLogin";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Đăng nhập hệ thống";
+            Text = "Đăng nhập Zen Mart";
             ResumeLayout(false);
             PerformLayout();
         }

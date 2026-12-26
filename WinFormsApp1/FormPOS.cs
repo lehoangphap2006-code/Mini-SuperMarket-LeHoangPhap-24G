@@ -343,7 +343,7 @@ namespace MiniSupermarket.WinForms
                     return;
                 }
                 var result = await response.Content.ReadFromJsonAsync<CheckoutResponse>();
-                MessageBox.Show($"Thanh toán thành công!\nHóa đơn: {result?.OrderCode}\nTổng tiền: {result?.FinalAmount:N0} đ\nĐiểm nhận: {result?.RewardPoints}", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show($"Thanh toán thành công!\nHóa đơn: {result?.OrderCode}\nTổng tiền: {result?.FinalAmount:N0} đ\nĐiểm nhận: {result?.RewardPointsAdded}", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 ClearSale();
             }
             catch (Exception ex) { MessageBox.Show("Lỗi thanh toán: " + ex.Message); }
@@ -376,7 +376,7 @@ namespace MiniSupermarket.WinForms
         {
             public string OrderCode { get; set; } = string.Empty;
             public decimal FinalAmount { get; set; }
-            public int RewardPoints { get; set; }
+            public int RewardPointsAdded { get; set; }
         }
 
         private sealed class CartItem : INotifyPropertyChanged
